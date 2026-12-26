@@ -4,10 +4,9 @@
 # ─────────────────────────────────────────────────────────────
 
 title: Omar Altahawi
-tagline: Engineer & designer
+tagline: Electronics engineer
 description: >-
-  Portfolio of Omar Altahawi — engineering projects, graphic design,
-  and writing.
+  Portfolio of Omar Altahawi — engineering projects and writing.
 url: "https://omaraltahawi.github.io"
 baseurl: ""
 lang: en
@@ -30,8 +29,6 @@ social:
 nav:
   - title: Engineering
     url: /engineering/
-  - title: Design
-    url: /design/
   - title: Blog
     url: /blog/
   - title: About

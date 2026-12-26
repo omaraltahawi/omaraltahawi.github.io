@@ -1,7 +1,6 @@
 /* ==========================================================================
    Omar Altahawi — portfolio
-   Minimal, single typeface, two accents:
-   amber = engineering, purple = design.
+   Minimal, single typeface, one amber accent.
    ========================================================================== */
 
 /* ---------- Tokens ---------- */
@@ -13,11 +12,8 @@
   --faint: #504f4a;
   --edge: #383835;
   --eng: #f2a93b;          /* amber */
-  --design: #9b6dff;       /* violet — a darker purple fails contrast on charcoal */
   --on-accent: #151515;    /* dark text on the bright accents */
   --glow-strength: 0.26;
-  --wash-eng: 28%;      /* home gradient strength */
-  --wash-design: 32%;
 
   --font: "TASA Orbiter", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -44,11 +40,8 @@
     --faint: #b4b0a5;
     --edge: #dcd6c6;
     --eng: #9a5800;
-    --design: #5b21b6;
     --on-accent: #fffbeb;
     --glow-strength: 0.16;
-    --wash-eng: 22%;    /* lighter on paper so grey text stays 4.5:1 */
-    --wash-design: 20%;
     color-scheme: light;
   }
 }
@@ -60,16 +53,11 @@
   --faint: #b4b0a5;
   --edge: #dcd6c6;
   --eng: #9a5800;
-  --design: #5b21b6;
   --on-accent: #fffbeb;
   --glow-strength: 0.16;
-  --wash-eng: 22%;
-  --wash-design: 20%;
   color-scheme: light;
 }
 
-[data-accent="eng"] { --accent: var(--eng); }
-[data-accent="design"] { --accent: var(--design); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -127,38 +115,12 @@ ul, ol { margin: 0; padding: 0; }
 .skip-link:focus { top: 16px; }
 
 /* ---------- Stage glow (the atmospheric light behind everything) ---------- */
-.stage-glow {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  --eng-o: 1; --design-o: 0;
-}
-.stage-glow::before,
-.stage-glow::after {
+.stage-glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.stage-glow::before {
   content: ""; position: absolute; inset: -20vh -20vw auto;
   height: 110vh;
-  transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1);
-}
-.stage-glow::before {
   background: radial-gradient(45% 55% at 50% 30%, color-mix(in srgb, var(--eng) calc(var(--glow-strength) * 100%), transparent), transparent 75%);
-  opacity: var(--eng-o);
 }
-.stage-glow::after {
-  background: radial-gradient(45% 55% at 50% 30%, color-mix(in srgb, var(--design) calc(var(--glow-strength) * 100%), transparent), transparent 75%);
-  opacity: var(--design-o);
-}
-body[data-accent="design"] .stage-glow { --eng-o: 0; --design-o: 1; }
-
-/* Home page: both lights on, split left/right; hovering a half shifts the stage */
-/* Home: a fixed amber-to-purple wash behind the stage lights */
-body[data-accent="split"] {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--eng) var(--wash-eng), var(--bg)), var(--bg) 52%, color-mix(in srgb, var(--design) var(--wash-design), var(--bg))) fixed;
-}
-body[data-accent="split"] .stage-glow { --eng-o: .75; --design-o: .75; }
-body[data-accent="split"] .stage-glow::before { transform: translateX(-22vw); }
-body[data-accent="split"] .stage-glow::after { transform: translateX(22vw); }
-body.focus-eng .stage-glow { --eng-o: 1; --design-o: .12; }
-body.focus-eng .stage-glow::before { transform: translateX(-6vw) scale(1.15); }
-body.focus-design .stage-glow { --eng-o: .12; --design-o: 1; }
-body.focus-design .stage-glow::after { transform: translateX(6vw) scale(1.15); }
 
 /* ---------- Header / nav ---------- */
 /* Full-width bar: wordmark left, links centred, actions right */
@@ -373,17 +335,9 @@ body.focus-design .stage-glow::after { transform: translateX(6vw) scale(1.15); }
   line-height: 0.88;
   letter-spacing: -0.045em;
 }
-.hero-half { display: block; grid-column: 1 / -1; width: fit-content; transition: color .45s ease; }
-.hero-half + .hero-amp + .hero-half { grid-column: 2; }
-.hero-amp { grid-column: 1; font-weight: 400; color: var(--faint); }
+.hero-half { display: block; grid-column: 1 / -1; width: fit-content; }
 .hero-word { display: block; padding-bottom: .1em; } /* clears the "g" descender, which hangs .084em below the line box */
-.hero-dot { color: var(--design); }
-/* Desktop and landscape tablets: one line. The words measure 8.4em, so size the font to fit the wrap */
-@media (min-width: 1000px) and (orientation: landscape) {
-  .hero-split { grid-template-columns: repeat(3, auto); justify-content: start; font-size: min(calc((100vw - 80px) / 8.8), 126px); }
-  .hero-half, .hero-amp, .hero-half + .hero-amp + .hero-half { grid-column: auto; }
-}
-
+.hero-dot { color: var(--eng); }
 .hero-hint {
   display: block;
   margin: 4px 0 8px 0.08em;
@@ -391,73 +345,12 @@ body.focus-design .stage-glow::after { transform: translateX(6vw) scale(1.15); }
   color: var(--subtle);
   transition: color .3s;
 }
-.hero-half[data-side="eng"]:hover .hero-hint,
-.hero-half[data-side="eng"]:focus-visible .hero-hint { color: var(--eng); }
-.hero-half[data-side="design"]:hover .hero-hint,
-.hero-half[data-side="design"]:focus-visible .hero-hint { color: var(--design); }
-
-/* the half you're not pointing at steps back, like the muted clause of a headline */
-.focus-eng .hero-half[data-side="design"],
-.focus-design .hero-half[data-side="eng"] { color: var(--faint); }
-.focus-eng .hero-amp, .focus-design .hero-amp { color: color-mix(in srgb, var(--faint) 50%, transparent); }
+.hero-half:hover .hero-hint,
+.hero-half:focus-visible .hero-hint { color: var(--eng); }
 
 .hero-lede { margin-top: 8px; }
 
-/* ---------- Masonry / artwork ---------- */
-/* Tightly packed wall of raw tiles: no captions, outlines or sheen; the artwork is the frame */
-.masonry { columns: 2; column-gap: 6px; }
-@media (min-width: 900px) { .masonry { columns: 3; } }
-/* main.js swaps CSS columns for real ones it can move at different rates */
-.masonry.is-columns { columns: auto; display: flex; align-items: flex-start; gap: 6px; }
-.masonry-col { flex: 1; min-width: 0; will-change: transform; }
-/* Home: a borderless window the columns slide through, fading at top and bottom */
-.masonry-box {
-  height: clamp(420px, 78vh, 760px); overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
-}
-@media (prefers-reduced-motion: reduce) { .masonry-box { overflow-y: auto; } }
-.art-tile { break-inside: avoid; margin: 0 0 6px; }
-.art-open {
-  appearance: none; border: 0; padding: 0; margin: 0; width: 100%;
-  position: relative; display: block; cursor: zoom-in; background: none;
-  overflow: hidden;
-}
-/* whole poster at its own shape; 4:5 holds the space until it loads so columns don't jump */
-.art-open img { width: 100%; aspect-ratio: auto 4 / 5; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .3s; }
-.art-open:hover img { transform: scale(1.03); }
 .is-hidden { display: none !important; }
-
-/* ---------- Lightbox ---------- */
-.lightbox {
-  width: 100vw; height: 100vh; max-width: none; max-height: none;
-  margin: 0; padding: 0; border: 0;
-  background: rgba(12, 12, 12, .97);
-  color: #fffbeb;
-}
-.lightbox::backdrop { background: transparent; }
-.lightbox[open] { display: grid; place-items: center; animation: fade-in .25s ease; }
-.lightbox-figure { margin: 0; padding: 72px 72px 32px; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.lightbox-img { max-width: min(1100px, 100%); max-height: calc(100vh - 160px); width: auto; }
-.lightbox figcaption { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: center; font-weight: 500; }
-.lightbox .mono-meta { color: #a6a6a6; }
-.lightbox-btn {
-  position: absolute; appearance: none; border: 0; cursor: pointer;
-  width: 48px; height: 48px;
-  background: var(--sheen), #151515; color: #fffbeb; font-size: 18px;
-  box-shadow: inset 0 0 0 1px #383835;
-  transition: box-shadow .2s;
-}
-.lightbox-btn:hover { box-shadow: inset 0 0 0 1px #9b6dff; }
-.lightbox-close { top: 16px; right: 16px; }
-.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
-.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
-@media (max-width: 640px) {
-  .lightbox-figure { padding: 72px 16px 96px; }
-  .lightbox-prev, .lightbox-next { top: auto; bottom: 24px; transform: none; }
-  .lightbox-prev { left: calc(50% - 56px); }
-  .lightbox-next { right: calc(50% - 56px); }
-}
 
 /* ---------- Post list ---------- */
 .post-list { list-style: none; border-top: 1px solid var(--edge); }
@@ -549,11 +442,9 @@ body.focus-design .stage-glow::after { transform: translateX(6vw) scale(1.15); }
 .about-portrait .mono-meta { justify-content: space-between; padding: 14px 4px 4px; }
 @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
 
-.split-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .split-col { padding: 32px; }
 .split-col .heading-sm { margin-bottom: 20px; }
 .split-col .eyebrow { margin-bottom: 12px; }
-@media (max-width: 640px) { .split-cols { grid-template-columns: 1fr; } }
 
 .timeline { list-style: none; margin-top: 8px; border-top: 1px solid var(--edge); }
 .timeline li {

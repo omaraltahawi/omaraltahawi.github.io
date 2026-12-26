@@ -17,23 +17,14 @@ intro: maybe i should have done product design
 </div>
 
 <section class="section">
-  <div class="split-cols">
-    <div class="card split-col" data-accent="eng">
+  <div>
+    <div class="card split-col">
       <p class="eyebrow">Engineering</p>
       <h2 class="heading-sm">Skills &amp; tools</h2>
       <ul class="badge-row">
         <li class="badge">PCB Design</li><li class="badge"> Analog & Digital Design</li><li class="badge">MATLAB</li>
         <li class="badge">CAD</li><li class="badge">Python</li><li class="badge">Docker</li>
         <li class="badge">Git</li>
-      </ul>
-    </div>
-    <div class="card split-col" data-accent="design">
-      <p class="eyebrow">Design</p>
-      <h2 class="heading-sm">Skills &amp; tools</h2>
-      <ul class="badge-row">
-        <li class="badge">Affinity</li><li class="badge">Photoshop</li><li class="badge">Figma</li>
-        <li class="badge">Poster Design</li><li class="badge">Typography</li><li class="badge">Branding</li>
-        
       </ul>
     </div>
   </div>
