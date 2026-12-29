@@ -5,6 +5,7 @@ date: May 2026
 role: Sole Electrical Engineer · MEng thesis
 tags: [PCB Design, KiCAD, LTSpice, Digital Logic]
 cover: /assets/images/projects/LV_cover.webp
+color: "#8fe3b4"   # card colour: keep it light, the text on it is dark
 featured: true
 highlight: true
 stats:

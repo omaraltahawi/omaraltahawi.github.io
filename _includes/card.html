@@ -1,0 +1,10 @@
+{% assign p = include.project %}{% assign top = p.stats | first %}
+<a class="card" href="{{ p.url | relative_url }}"{% if p.color %} style="--card: {{ p.color }}"{% endif %}>
+  <span class="pic{% if p.cover_fit == 'contain' %} whole{% endif %}"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"></span>
+  <span class="txt">
+    <strong>{{ p.short | default: p.title | split: " - " | first }}</strong>
+    <time datetime="{{ p.date | date: "%Y-%m" }}">{{ p.date | date: "%B %Y" }}</time>
+    <span class="fact">{{ top.value }} {{ top.label }}</span>
+    <span class="go"><span>View project</span> {% include arrow.html %}</span>
+  </span>
+</a>

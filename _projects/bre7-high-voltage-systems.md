@@ -5,6 +5,7 @@ date: June 2026
 role: Sole Electrical Engineer · MEng thesis · Formula Students UK 
 tags: [PCB Design, KiCAD, LTSpice, High Voltage]
 cover: /assets/images/projects/AllBoard.webp
+color: "#ffcb5c"   # card colour: keep it light, the text on it is dark
 featured: true
 highlight: true
 stats:
