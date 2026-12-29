@@ -2,14 +2,15 @@
 <html lang="{{ site.lang }}">
 {% include head.html %}
 <body>
+  <div class="sky" data-haze><canvas aria-hidden="true"></canvas></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
     <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav aria-label="Main">
       <a class="home" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
       <a href="{{ '/engineering/' | relative_url }}"{% if page.url contains '/engineering/' %} aria-current="page"{% endif %}>Projects</a>
+      <a href="#connect">Connect</a>
     </nav>
-    <a class="button" href="#connect">Connect {% include arrow.html %}</a>
   </header>
   <main id="main">
     {{ content }}

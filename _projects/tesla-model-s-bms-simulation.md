@@ -1,10 +1,12 @@
 ---
 title: "Tesla Model S Battery Management System Simulation"
+short: Tesla Model S BMS Simulation   # shorter title for the cards
 summary: A full EV battery management system simulated in MATLAB Simulink around a 7,104-cell Tesla Model S pack, covering charging, state estimation, balancing, cooling and CAN, with a live dashboard on top.
 date: April 2025   # placeholder month: set the real one
 role: Individual project · final-year thesis
 tags: [MATLAB, Simulink, Battery Systems]
 cover: /assets/images/projects/bms-sim-dashboard.jpg
+color: "#93dcec"   # card colour: keep it light, the text on it is dark
 featured: true
 stats:
   - { value: "7,104", label: "simulated cells" }
