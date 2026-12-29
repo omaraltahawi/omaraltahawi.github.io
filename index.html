@@ -1,18 +1,18 @@
 ---
 title: Portfolio
 ---
-<section class="hero" data-hero>
-  <div class="frame" data-haze>
-    <canvas class="haze" aria-hidden="true"></canvas>
-    <canvas class="traces" aria-hidden="true"></canvas>
-    {% include icons.html %}
-    <div class="title">
-      <h1>Po<span>rt</span>folio</h1>
-      <p>things i've built and loved</p>
-      <div class="links">
-        <a class="button" href="{{ '/engineering/' | relative_url }}">See projects {% include arrow.html %}</a>
-        <a class="button clear" href="#connect">Connect {% include arrow.html %}</a>
-      </div>
+<section class="world" data-track>
+  <canvas class="traces" aria-hidden="true"></canvas>
+  {% include icons.html %}
+  <div class="title">
+    <h1>Po<span>rt</span>folio</h1>
+    <p>things i've built and loved</p>
+    <div class="links">
+      <a class="button" href="{{ '/engineering/' | relative_url }}">See projects {% include arrow.html %}</a>
+      <a class="button clear" href="#connect">Connect {% include arrow.html %}</a>
     </div>
+  </div>
+  <div class="cards trail">
+    {% include projects.html %}
   </div>
 </section>

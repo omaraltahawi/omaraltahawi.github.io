@@ -22,6 +22,6 @@ layout: default
   <nav class="more" aria-label="More projects">
     <h2>More projects</h2>
     {% assign others = site.projects | where_exp: "p", "p.url != page.url" | sort: "date" | reverse %}
-    {% for p in others %}<a class="tile" href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endfor %}
+    <div class="cards grid four">{% for p in others %}{% include card.html project=p %}{% endfor %}</div>
   </nav>
 </article>
