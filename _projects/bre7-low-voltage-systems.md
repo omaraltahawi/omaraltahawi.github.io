@@ -4,9 +4,13 @@ summary: Fault-detecting safety electronics for a Formula Student EV, including 
 date: May 2026   
 role: Sole Electrical Engineer · MEng thesis
 tags: [PCB Design, KiCAD, LTSpice, Digital Logic]
-cover: /assets/images/projects/LV_cover.jpg
+cover: /assets/images/projects/LV_cover.webp
 featured: true
 highlight: true
+stats:
+  - { value: "Zero", label: "microcontrollers in the safety light" }
+  - { value: "400 ms", label: "glitch filter before a fault latches" }
+  - { value: "15 min", label: "lit after the car is switched off" }
 ---
 
 This is the second half of my MEng project on Brunel Racing's BRe-7 electric car for Formula Students UK. The [high voltage page](/engineering/bre7-high-voltage-systems/) covers the battery box. This one covers the 12 V side: the circuits that decide when the car is allowed to be live, and tell everyone around it.
