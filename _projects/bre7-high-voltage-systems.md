@@ -1,11 +1,11 @@
 ---
-title: "BRe-7 High Voltage Systems - Formula Students"
+title: "Formula Student High Voltage Systems"
 summary: Redesigning the 302 V accumulator electronics of a Formula Student EV (precharge, contactor control, HV indicator, AMS and charger) as the team's only electrical engineer.
 date: June 2026  
-role: Sole Electrical Engineer · MEng thesis · Formula Students UK 
+role: Sole Electrical Engineer · MEng thesis · Formula Student UK 
 tags: [PCB Design, KiCAD, LTSpice, High Voltage]
 cover: /assets/images/projects/AllBoard.webp
-color: "#ffcb5c"   # card colour: keep it light, the text on it is dark
+color: "#b45309"   # card colour: keep it deep, the text on it is white
 featured: true
 highlight: true
 stats:

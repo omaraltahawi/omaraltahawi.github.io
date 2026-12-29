@@ -1,7 +1,7 @@
-/* One soft gradient behind everything, Helvetica, one colour per project, and two accents: green and gold. */
+/* One soft gradient behind everything, Google Sans, one colour per project, and two accents: green and gold. */
 :root {
   color-scheme: light;
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Google Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --paper: #f3f4f2;
   --ink: #101211;
   --mute: #5a6065;
@@ -42,7 +42,9 @@ h1, h2 { text-wrap: balance; }
 .bar .name { justify-self: start; font-size: 18px; font-weight: 700; letter-spacing: -.035em; line-height: 44px; }
 .bar nav { display: flex; gap: 6px; margin-right: -14px; }
 .bar nav a { padding: 0 14px; line-height: 44px; }
-.bar nav a:hover, .bar nav [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; }
+.bar nav a { transition: opacity .2s; }
+.bar nav a:hover { opacity: .7; }
+.bar nav [aria-current] { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 7px; }
 
 /* A pill with an arrow in a circle */
 .button { display: inline-flex; align-items: center; gap: 12px; padding: 5px 5px 5px 20px; min-height: 44px; border-radius: 99px; background: var(--green); color: #fff; font-weight: 500; font-size: 16px; line-height: 1.2; letter-spacing: -.01em; text-decoration: none; transition: background .25s; }
@@ -56,7 +58,7 @@ h1, h2 { text-wrap: balance; }
 /* The landing page: title, then the track winding between the cards */
 .world, .short { position: relative; isolation: isolate; overflow: clip; }
 .traces { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
-.short { height: calc(var(--bar) + clamp(200px, 27svh, 270px)); padding: var(--bar) 0 74px; display: grid; place-items: center; }
+.short { height: calc(var(--bar) + clamp(270px, 35svh, 340px)); padding: var(--bar) 0 128px; display: grid; place-items: center; }
 .title { position: relative; text-align: center; padding: 0 16px; }
 .world .title { display: grid; align-content: center; justify-items: center; height: 100vh; height: 100svh; min-height: 480px; padding-top: var(--bar); }
 .title h1, .connect h2 { font-size: clamp(74px, 12.4vw, 204px); line-height: .92; letter-spacing: -.05em; }
@@ -69,43 +71,40 @@ h1, h2 { text-wrap: balance; }
 .title > :nth-child(2) { animation-delay: .12s; } .title > :nth-child(3) { animation-delay: .24s; }
 @keyframes rise { from { opacity: 0; filter: blur(12px); transform: translateY(18px); } }
 
-/* Project cards: each in its own colour, set by "color" in the project file */
-.card { display: flex; background: var(--card, #fff); color: var(--ink); text-decoration: none; border-radius: 22px; padding: 8px; box-shadow: 0 14px 30px -14px rgba(10, 24, 16, .55); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
-.card:hover { transform: translateY(-5px) rotate(-.6deg); box-shadow: 0 26px 42px -16px rgba(10, 24, 16, .65); }
-.card:active { transform: scale(.98); }
+/* Project cards: the picture fills the card and melts into the project's own colour, set by "color" in its file */
+.card { position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden; background: var(--card); color: #fff; text-align: center; text-decoration: none; border-radius: 28px;
+  box-shadow: 0 20px 36px -18px rgba(8, 20, 14, .7); transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s; }
+.card > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 72%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+/* the same picture again, blurred, fading in towards the text */
+.card::before { content: ""; position: absolute; inset: 0 -24px auto; height: 72%; z-index: -1; background: var(--img) center / cover; filter: blur(12px); -webkit-mask-image: linear-gradient(transparent 46%, #000 82%); mask-image: linear-gradient(transparent 46%, #000 82%); }
+.card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--card) 34%, color-mix(in srgb, var(--card) 82%, transparent) 46%, color-mix(in srgb, var(--card) 34%, transparent) 60%, transparent 76%); }
+a.card:hover { transform: translateY(-6px); box-shadow: 0 32px 48px -20px rgba(8, 20, 14, .8); }
+a.card:hover > img { transform: scale(1.05); }
+a.card:active { transform: scale(.98); }
 .card:focus-visible { outline-color: #fff; outline-offset: 4px; }
-.pic { flex: none; overflow: hidden; border-radius: 15px; background: #fff; }
-.pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-.pic.whole img { object-fit: contain; padding: 6px; }
-.card:hover img { transform: scale(1.06); }
-.txt { display: flex; flex-direction: column; flex: 1; gap: 5px; font-size: 15px; line-height: 1.2; }
-.txt strong { font-weight: 700; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
-.go { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; font-weight: 700; letter-spacing: -.02em; }
-.go i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--card, #fff); }
-.go svg { width: 15px; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
-.card:hover .go svg { transform: translate(2px, -2px); }
+.txt { display: grid; gap: 6px; justify-items: center; width: 100%; padding: 20px 18px; line-height: 1.2; }
+.txt strong { font-weight: 600; font-size: 25px; letter-spacing: -.03em; line-height: 1.04; text-wrap: balance; }
+.fact { font-size: 15px; opacity: .88; text-wrap: balance; }
+.foot { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
+.cal { display: block; width: 46px; overflow: hidden; border-radius: 11px; background: #fff; color: #1c211e; font-size: 14px; font-weight: 600; line-height: 24px; letter-spacing: -.01em; }
+.cal b { display: block; font-size: 12px; font-weight: 600; line-height: 19px; letter-spacing: 0; color: #fff; background: color-mix(in srgb, var(--card) 72%, #000); }
+.go { display: inline-flex; align-items: center; gap: 8px; height: 43px; padding: 0 16px; border-radius: 99px; background: rgba(255, 255, 255, .18); font-size: 15px; font-weight: 500; letter-spacing: -.01em; transition: background .25s, color .25s; }
+.go svg { width: 14px; }
+a.card:hover .go { background: #fff; color: var(--card); }
+.soon .go { background: none; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45); }
 
-/* On the landing page they are small: photo, title, date, arrow. They alternate sides, with room for the track to cross between them. */
-.trail { --row: clamp(150px, 13vw, 200px); display: grid; gap: var(--row); padding: calc(var(--row) * .4) 13% calc(var(--row) + 200px); }
-.trail .card { width: 340px; max-width: 42%; align-items: center; }
+/* On the landing page they alternate sides, with room for the track to cross between them */
+.trail { --row: clamp(130px, 11vw, 170px); display: grid; gap: var(--row); padding: calc(var(--row) * .4) 13% calc(var(--row) + 200px); }
+.trail .card { width: 300px; max-width: 42%; height: 290px; }
 .trail .card:nth-child(even) { justify-self: end; }
-.trail .pic { width: 92px; height: 92px; }
-.trail .whole img { object-fit: cover; padding: 0; }
-.trail .txt { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 10px; padding: 0 8px 0 14px; }
-.trail strong { font-size: 19px; }
-.trail time { grid-row: 2; }
-.trail .go { grid-area: 1 / 2 / 3; margin: 0; }
-.trail .fact, .trail .go span { display: none; }
+.trail .txt { padding: 16px; }
+.trail strong { font-size: 22px; }
+.trail .fact { display: none; }
 
-/* On the Projects page all five stand in one row */
-.grid { display: grid; gap: 14px; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 16px var(--edge) clamp(40px, 5vw, 80px); }
-.grid .card { flex-direction: column; min-height: clamp(360px, 47svh, 470px); }
-.grid .pic { height: clamp(150px, 23svh, 240px); }
-.grid .txt { padding: 12px 8px 6px; }
-.grid strong { font-size: clamp(21px, 1.65vw, 27px); }
-.grid .fact { margin-top: 8px; }
-.grid .go { padding-top: 10px; }
-.four { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; }
+/* On the Projects page: rows of four, the last row centred */
+.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; max-width: 1560px; margin-inline: auto; padding: 0 var(--edge) clamp(40px, 5vw, 80px); }
+.grid .card { width: calc((100% - 54px) / 4); height: clamp(350px, 27vw, 430px); }
+.four { padding: 0; }
 
 /* Floating icons: ghosts until the power reaches them */
 .icons { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 1s; pointer-events: none; }
@@ -167,27 +166,27 @@ h1, h2 { text-wrap: balance; }
 .connect small { display: block; font-size: 16px; margin-top: clamp(72px, 10vw, 150px); }
 
 @media (max-width: 1100px) {
-  .trail { padding-inline: 4%; }
-  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .four { grid-template-columns: 1fr 1fr; }
+  .trail { padding-inline: 5%; }
+  .grid .card { width: calc((100% - 36px) / 3); }
+  .four .card { width: calc((100% - 18px) / 2); }
 }
 @media (max-width: 760px) {
   :root { --round: 22px; --gap: 10px; }
   .home { display: none; }
   .links { gap: 8px; }
-  .trail { --row: 150px; padding-inline: 44px 12px; }
-  .trail .card { width: min(306px, 100%); max-width: none; }
+  .short { height: calc(var(--bar) + 250px); padding-bottom: 112px; }
+  .trail { --row: 140px; padding-inline: 44px 12px; }
+  .trail .card { width: min(270px, 100%); max-width: none; height: 262px; }
   .trail .card:nth-child(odd) { margin-left: -32px; }
-  .trail .pic { width: 80px; height: 80px; }
-  .trail .txt { padding: 0 4px 0 12px; }
-  .trail strong { font-size: 17px; }
-  .grid { display: flex; flex-direction: column; gap: 10px; }
-  .grid .card { flex-direction: row; min-height: 124px; }
-  .grid .pic { width: 32%; height: auto; }
-  .grid .txt { padding: 4px 4px 2px 12px; gap: 3px; }
-  .grid strong { font-size: 19px; }
+  .grid { gap: 10px; }
+  .grid .card { width: calc((100% - 10px) / 2); height: 268px; border-radius: 22px; }
+  .grid .txt { padding: 12px 8px; }
+  .grid strong { font-size: 18px; }
   .grid .fact { display: none; }
-  .grid .go { padding-top: 6px; }
+  .grid .foot { gap: 6px; }
+  .grid .go { padding: 0 11px; font-size: 13px; gap: 5px; }
+  .grid .go svg { width: 11px; }
+  .grid .go span span { display: none; }
   .detail .photo { aspect-ratio: 4 / 3; }
   .stat { padding-inline: 8px; }
   .stat span { font-size: 13px; }

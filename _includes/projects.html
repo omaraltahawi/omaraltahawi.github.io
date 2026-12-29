@@ -1,6 +1,7 @@
-{% comment %} Every project as a card: highlights first, then newest {% endcomment %}
+{% comment %} Every project as a card: highlights first, then newest, then coming soon {% endcomment %}
 {% assign projects = site.projects | sort: "date" | reverse %}
 {% assign first = projects | where: "highlight", true %}
 {% assign rest = projects | where_exp: "p", "p.highlight != true" %}
 {% assign projects = first | concat: rest %}
 {% for p in projects %}{% include card.html project=p %}{% endfor %}
+{% for p in site.data.coming_soon %}{% include card.html project=p %}{% endfor %}

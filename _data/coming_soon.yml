@@ -1,0 +1,10 @@
+# Projects without a page yet. They show as "Coming soon" cards after the others.
+# When one is ready, add its file to _projects and delete it from here.
+- title: iOS Based Finance App
+  date: October 2026
+  color: "#30349b"
+  art: /assets/images/projects/card-finance.svg
+- title: Motion Detection CNN
+  date: November 2025
+  color: "#7d1f4f"
+  art: /assets/images/projects/card-motion.svg

@@ -6,7 +6,8 @@ date: April 2025   # placeholder month: set the real one
 role: Individual project · final-year thesis
 tags: [MATLAB, Simulink, Battery Systems]
 cover: /assets/images/projects/bms-sim-dashboard.jpg
-color: "#93dcec"   # card colour: keep it light, the text on it is dark
+color: "#0f6579"   # card colour: keep it deep, the text on it is white
+art: /assets/images/projects/card-bms.svg   # picture on the card
 featured: true
 stats:
   - { value: "7,104", label: "simulated cells" }

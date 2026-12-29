@@ -1,11 +1,11 @@
 ---
-title: "BRe-7 Low Voltage Safety Systems - Formula Students"
+title: "Formula Student Low Voltage Safety Systems"
 summary: Fault-detecting safety electronics for a Formula Student EV, including a logic-only Tractive System Active Light and a rebuilt shutdown circuit, designed to an automotive standard.
 date: May 2026   
 role: Sole Electrical Engineer · MEng thesis
 tags: [PCB Design, KiCAD, LTSpice, Digital Logic]
 cover: /assets/images/projects/LV_cover.webp
-color: "#8fe3b4"   # card colour: keep it light, the text on it is dark
+color: "#0d5f46"   # card colour: keep it deep, the text on it is white
 featured: true
 highlight: true
 stats:
@@ -14,7 +14,7 @@ stats:
   - { value: "15 min", label: "lit after the car is switched off" }
 ---
 
-This is the second half of my MEng project on Brunel Racing's BRe-7 electric car for Formula Students UK. The [high voltage page](/engineering/bre7-high-voltage-systems/) covers the battery box. This one covers the 12 V side: the circuits that decide when the car is allowed to be live, and tell everyone around it.
+This is the second half of my MEng project on Brunel Racing's BRe-7 electric car for Formula Student UK. The [high voltage page](/engineering/bre7-high-voltage-systems/) covers the battery box. This one covers the 12 V side: the circuits that decide when the car is allowed to be live, and tell everyone around it.
 
 Previous Brunel cars failed in the same ways here. Their safety signals couldn't tell a real "safe" from a broken wire, the TSAL mixed two functions in a way the rules don't allow, the shutdown board was confirmed faulty, and the low voltage batteries had no monitoring, which the rules require. I redesigned these systems from scratch.
 
