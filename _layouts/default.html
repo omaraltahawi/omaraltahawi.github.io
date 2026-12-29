@@ -1,13 +1,19 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'en' }}" id="top">
+<html lang="{{ site.lang }}">
 {% include head.html %}
-<body data-accent="{{ page.accent | default: 'eng' }}">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="stage-glow" aria-hidden="true"></div>
-  {% include nav.html %}
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav aria-label="Main">
+      <a class="home" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/engineering/' | relative_url }}"{% if page.url contains '/engineering/' %} aria-current="page"{% endif %}>Projects</a>
+      <a href="#connect">Connect</a>
+    </nav>
+  </header>
   <main id="main">
     {{ content }}
   </main>
-  {% include footer.html %}
+  {% include connect.html %}
 </body>
 </html>

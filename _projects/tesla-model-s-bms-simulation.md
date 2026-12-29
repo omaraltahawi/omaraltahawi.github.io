@@ -6,6 +6,11 @@ role: Individual project · final-year thesis
 tags: [MATLAB, Simulink, Battery Systems]
 cover: /assets/images/projects/bms-sim-dashboard.jpg
 featured: true
+stats:
+  - { value: "7,104", label: "simulated cells" }
+  - { value: "0.04%", label: "charge tracking difference" }
+  - { value: "41 °C", label: "peak in a 4-hour test" }
+cover_fit: contain   # show the whole image instead of cropping it
 ---
 
 Every electric car battery is managed by a **Battery Management System (BMS)**. It decides how fast the pack can charge, tracks how much energy is left and how worn the cells are, keeps the cells evenly charged and at a safe temperature, and reports all of it to the rest of the car.

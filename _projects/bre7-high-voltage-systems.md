@@ -4,9 +4,13 @@ summary: Redesigning the 302 V accumulator electronics of a Formula Student EV (
 date: June 2026  
 role: Sole Electrical Engineer · MEng thesis · Formula Students UK 
 tags: [PCB Design, KiCAD, LTSpice, High Voltage]
-cover: /assets/images/projects/AllBoard.jpg
+cover: /assets/images/projects/AllBoard.webp
 featured: true
 highlight: true
+stats:
+  - { value: "25%", label: "smaller, with four boards merged into one" }
+  - { value: "302 V", label: "battery pack" }
+  - { value: "60%", label: "cheaper HV indicator" }
 ---
 
 BRe-7 is Brunel Racing's seventh electric Formula Student car. Earlier cars ran, but none passed scrutineering: they had missing safety circuits, boards scattered around the battery box, and rules that had changed while the project sat on hold for a year. I was the only electrical engineer on an 8-person technical team, so the high voltage side, the low voltage side ([covered here](/engineering/bre7-low-voltage-systems/)) and the integration between them were all mine.
