@@ -191,7 +191,7 @@ function track(host) {
     icons.forEach(function (o) {
       var w = o.w, h = w / o.wide, row = rows[o.row], home;
       if (!row) home = o.y * VH;
-      else if (small) home = row.y + row.h + 78 + (o.y > 0 ? 46 : -46); // phones: tucked into the gaps between cards
+      else if (small) home = row.y + row.h + 70 + (o.y > 0 ? 42 : -42); // phones: tucked into the gaps between cards
       else home = row.mid + o.y * 190;
       // closer icons move faster than the page, further ones slower
       var y = home + (home - cam - VH / 2) * (o.depth - 1) * (small ? .4 : 1) + Math.cos(t * .42 + o.seed * 1.7) * 12;
