@@ -95,16 +95,16 @@ function track(host) {
   function reach(l, k) { var f = find(l.key, k); return l.len[f[0] - 1] + (l.len[f[0]] - l.len[f[0] - 1]) * f[1]; }
 
   function size() {
-    W = host.clientWidth; H = host.clientHeight; VH = world ? title.offsetHeight : H; small = W < 700; gap = small ? 7 : 17;
+    W = host.clientWidth; H = host.clientHeight; VH = world ? title.offsetHeight : H; small = W < 700; gap = small ? 6 : 17;
     var d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(10e6 / (W * H))); // stay inside iPhone's canvas limit
     canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
-    var gold = "#ffcf66", mint = "#7dffb8", white = "#ffffff", s = small ? .6 : 1, round = small ? 40 : 90;
-    var L = small ? 17 : Math.max(W * .15, 215), R = small ? W - 17 : W * .87, main, top = host.getBoundingClientRect();
+    var gold = "#ffcf66", mint = "#7dffb8", white = "#ffffff", s = small ? .6 : 1, round = small ? 40 : 90, X = W * (small ? .56 : .66);
+    var L = small ? 34 : Math.max(W * .15, 215), R = small ? W - 34 : W * .87, main, top = host.getBoundingClientRect();
     rows = cards.map(function (c) { var r = c.getBoundingClientRect(), y = r.top - top.top; return { l: r.left - top.left, r: r.right - top.left, y: y, h: r.height, mid: y + r.height / 2 }; });
 
     if (world) {
       var cut = small ? W * .2 : Math.min(VH * .3, W * .16), base = VH * (small ? .92 : .9), x = small ? R : W * .72;
-      main = [small ? [-60, 60] : [L, -30], [L, small ? 137 : 20], [L, base - cut], [L + cut, base]];
+      main = [small ? [-60, 60] : [L, -30], [L, small ? 154 : 20], [L, base - cut], [L + cut, base]];
       rows.forEach(function (row, i) {
         // run down the open side of this card, then cross under it to the other side
         var next = rows[i + 1], y = next ? (row.y + row.h + next.y) / 2 : row.y + row.h + (H - row.y - row.h) * .36;
@@ -126,7 +126,7 @@ function track(host) {
     spurs = [];
     if (world) [mint, gold, mint].forEach(function (color, k) {
       var o = k * gap;
-      spurs.push(lane([[W * .66 + o, -20], [W * .66 + o, VH * .07 - .41 * o], [W * .66 + o + 70 * s, VH * .07 - .41 * o + 70 * s], [W * .66 + 110 * s + k * 34 * s, VH * .07 - .41 * o + 70 * s]], 34, color, 60 + k * 70, 2, true));
+      spurs.push(lane([[X + o, -20], [X + o, VH * .07 - .41 * o], [X + o + 70 * s, VH * .07 - .41 * o + 70 * s], [X + 110 * s + k * 34 * s, VH * .07 - .41 * o + 70 * s]], 34, color, 60 + k * 70, 2, true));
       if (!small) spurs.push(lane([[-20, VH * .8 + o], [W * .03 - .41 * o, VH * .8 + o], [W * .03 - .41 * o + 60, VH * .8 + o + 60], [W * .03 - .41 * o + 90 + 30 * (2 - k), VH * .8 + o + 60]], 34, color === mint ? gold : white, 40 + k * 70, 2, true));
     });
     if (!small) rows.forEach(function (row, i) {
@@ -134,7 +134,7 @@ function track(host) {
       var spur = lane([[from, row.mid - jog - 30], [from, row.mid - jog], [from + dir * jog, row.mid], [edge, row.mid]], 24, i % 2 ? gold : mint, 0, 2.2, true);
       spur.after = row.mid - jog - 30; spurs.push(spur);
     });
-    var unit = Math.min(Math.max(W * .055, 40), 80);
+    var unit = Math.min(Math.max(W * .055, 36), 80);
     icons.forEach(function (o) { o.w = unit * o.size * Math.sqrt(o.wide); o.el.style.width = o.w + "px"; });
     if (icons.length) { var t = title.querySelector("h1").getBoundingClientRect(); hole = [W / 2, VH / 2, t.width * (small ? .55 : .6), VH * (small ? .2 : .26)]; }
   }
@@ -196,7 +196,7 @@ function track(host) {
       // closer icons move faster than the page, further ones slower
       var y = home + (home - cam - VH / 2) * (o.depth - 1) * (small ? .4 : 1) + Math.cos(t * .42 + o.seed * 1.7) * 12;
       var x = o.x * W + Math.sin(power * 9 + o.seed) * W * .02 + Math.sin(t * .5 + o.seed) * 12;
-      x = Math.min(Math.max(x, w / 2 + (small && !row ? 48 : 10)), W - w / 2 - 10);
+      x = Math.min(Math.max(x, w / 2 + (small && !row ? 64 : small ? 24 : 10)), W - w / 2 - (small ? 24 : 10));
       // slide round the title, never over it
       var nx = (x - hole[0]) / (hole[2] + w / 2), ny = (y - hole[1]) / (hole[3] + h / 2), m = Math.hypot(nx, ny) || .01;
       if (m < 1) { x = hole[0] + nx / m * (hole[2] + w / 2); y = hole[1] + ny / m * (hole[3] + h / 2); }
