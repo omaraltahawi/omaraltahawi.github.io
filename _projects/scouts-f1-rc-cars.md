@@ -6,6 +6,10 @@ role: Design, electronics & firmware
 tags: [Fusion 360, ESP32, 3D Printing]
 cover: /assets/images/projects/scouts-rc-cars-grid.webp
 featured: true
+stats:
+  - { value: "100+", label: "Scouts built and raced them" }
+  - { value: "4", label: "car and controller sets" }
+  - { value: "2 days", label: "of racing" }
 ---
 
 A hands-on engineering activity for Scouts: build and race your own F1-style remote-control car. I designed, built and programmed four complete car-and-controller sets, then ran a two-day race event with them for **more than 100 Scouts**.

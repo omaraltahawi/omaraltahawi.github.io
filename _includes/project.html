@@ -1,0 +1,10 @@
+{% assign p = include.project %}
+<article class="project">
+  <div class="tile photo{% if p.cover_fit == 'contain' %} whole{% endif %}"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"></div>
+  <div class="tile about">
+    <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+    <p>{{ p.summary }}</p>
+    <p class="mute">{{ p.date | date: "%B %Y" }} · {{ p.tags | join: ", " }}</p>
+  </div>
+  {% for s in p.stats %}<div class="tile stat"><b>{{ s.value }}</b><span>{{ s.label }}</span></div>{% endfor %}
+</article>
