@@ -1,0 +1,9 @@
+{% assign p = include.project %}{% assign top = p.stats | first %}
+<a class="card" href="{{ p.url | relative_url }}">
+  <span class="pic{% if p.cover_fit == 'contain' %} whole{% endif %}"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"></span>
+  <span class="txt">
+    <strong>{{ p.title | split: " - " | first }}</strong>
+    <span>{{ top.value }} {{ top.label }}</span>
+    <span class="go">View project {% include arrow.html %}</span>
+  </span>
+</a>
