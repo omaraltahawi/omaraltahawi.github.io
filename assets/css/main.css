@@ -171,26 +171,50 @@ a.card:hover .go { background: #fff; color: var(--card); }
   .four .card { width: calc((100% - 18px) / 2); }
 }
 @media (max-width: 760px) {
-  :root { --round: 22px; --gap: 10px; }
+  :root { --edge: 24px; --bar: 60px; --round: 20px; --gap: 10px; }
+  body { font-size: 16px; }
+  .wrap { width: calc(100% - 2 * var(--edge)); }
   .home { display: none; }
+  .bar .name { font-size: 16px; }
+  .bar a { font-size: 15px; }
+  .bar nav a { padding: 0 11px; }
+  .bar nav { gap: 2px; margin-right: -11px; }
+  .title h1, .connect h2 { font-size: clamp(50px, 15.5vw, 74px); }
+  .title p { font-size: 17px; }
+  .short { height: calc(var(--bar) + 212px); padding-bottom: 100px; }
+  .short .title h1 { font-size: 44px; }
+  .short .title p { font-size: 15px; }
+  .button { font-size: 15px; }
   .links { gap: 8px; }
-  .short { height: calc(var(--bar) + 250px); padding-bottom: 112px; }
-  .trail { --row: 140px; padding-inline: 44px 12px; }
-  .trail .card { width: min(270px, 100%); max-width: none; height: 262px; }
-  .trail .card:nth-child(odd) { margin-left: -32px; }
-  .grid { gap: 10px; }
-  .grid .card { width: calc((100% - 10px) / 2); height: 268px; border-radius: 22px; }
-  .grid .txt { padding: 12px 8px; }
-  .grid strong { font-size: 18px; }
+  .trail { --row: 140px; padding-inline: var(--edge); }
+  .trail .card { width: min(236px, 100% - 44px); max-width: none; height: 236px; border-radius: 24px; }
+  .trail strong { font-size: 18px; }
+  .cal { width: 40px; border-radius: 10px; font-size: 13px; line-height: 21px; }
+  .cal b { font-size: 11px; line-height: 17px; }
+  .go { height: 38px; padding: 0 13px; font-size: 13px; }
+  .go svg { width: 11px; }
+  .grid { gap: 12px; }
+  .four { padding: 0; }
+  .grid .card { width: calc((100% - 12px) / 2); height: 232px; border-radius: 20px; }
+  .grid .txt { padding: 12px 6px; }
+  .grid strong { font-size: 16px; }
   .grid .fact { display: none; }
-  .grid .foot { gap: 6px; }
-  .grid .go { padding: 0 11px; font-size: 13px; gap: 5px; }
-  .grid .go svg { width: 11px; }
+  .grid .foot { gap: 5px; margin-top: 6px; }
+  .grid .go { padding: 0 9px; font-size: 12px; gap: 5px; }
   .grid .go span span { display: none; }
+  .detail h1 { font-size: 32px; }
+  .detail header { gap: 14px; }
+  .detail header p { font-size: 16px; }
   .detail .photo { aspect-ratio: 4 / 3; }
-  .stat { padding-inline: 8px; }
-  .stat span { font-size: 13px; }
-  .stat b { font-size: clamp(22px, 6.6vw, 40px); white-space: nowrap; }
+  .stat { padding: 16px 4px; }
+  .stat span { font-size: clamp(10.5px, 3.1vw, 12px); }
+  .stat b { font-size: clamp(19px, 5.8vw, 34px); white-space: nowrap; }
+  .prose h2 { font-size: 23px; }
+  .prose h3 { font-size: 18px; }
+  .more h2 { font-size: 28px; }
+  .connect { padding: 72px var(--edge) 28px; }
+  .connect p { font-size: 17px; }
+  .connect small { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
