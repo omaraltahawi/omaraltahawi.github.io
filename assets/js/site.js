@@ -99,7 +99,7 @@ function track(host) {
     var d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(10e6 / (W * H))); // stay inside iPhone's canvas limit
     canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
     var gold = "#ffcf66", mint = "#7dffb8", white = "#ffffff", s = small ? .6 : 1, round = small ? 40 : 90;
-    var L = small ? 17 : W * .13, R = small ? W - 17 : W * .87, main, top = host.getBoundingClientRect();
+    var L = small ? 17 : W * .15, R = small ? W - 17 : W * .87, main, top = host.getBoundingClientRect();
     rows = cards.map(function (c) { var r = c.getBoundingClientRect(), y = r.top - top.top; return { l: r.left - top.left, r: r.right - top.left, y: y, h: r.height, mid: y + r.height / 2 }; });
 
     if (world) {
