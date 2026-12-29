@@ -6,6 +6,11 @@ role: Personal project
 tags: [Linux, Docker, Self-Hosting]
 cover: /assets/images/projects/homelab.svg
 featured: true
+stats:
+  - { value: "22", label: "Docker containers" }
+  - { value: "Zero", label: "ports forwarded" }
+  - { value: "Zero", label: "data lost to a failing drive" }
+cover_fit: contain   # show the whole image instead of cropping it
 ---
 
 My homelab is a personal project to replace the cloud subscriptions I'd come to rely on with services I run and control myself. It's an old PC given a second life as a **Debian** server. It holds my photos, music, files, notes and finances, it blocks ads for the whole house, and it's reachable securely from anywhere.
