@@ -1,114 +1,18 @@
 ---
 title: Portfolio
 ---
-{% assign hv = '/engineering/bre7-high-voltage-systems/' | relative_url %}
-{% assign lv = '/engineering/bre7-low-voltage-systems/' | relative_url %}
-{% assign lab = '/engineering/debian-homelab/' | relative_url %}
-{% assign rc = '/engineering/scouts-f1-rc-cars/' | relative_url %}
-{% assign bms = '/engineering/tesla-model-s-bms-simulation/' | relative_url %}
-
-<section class="hero" data-wires>
-  <div class="stage">
-    <canvas aria-hidden="true"></canvas>
-    <div class="chip"><div class="lid"><h1>Portfolio</h1><p>things i've built and loved</p></div></div>
-  </div>
-</section>
-
-<section class="wrap experience" id="experience">
-  <h2>Experience</h2>
-  {% comment %} Edit the entries in _data/experience.yml {% endcomment %}
-  <ol>
-    {% for job in site.data.experience %}
-    <li>
-      <p class="when">{{ job.when }}</p>
-      <div>
-        <h3>{{ job.role }}</h3>
-        {% if job.where != "" %}<p class="where">{{ job.where }}</p>{% endif %}
-        <p>{{ job.what }}</p>
+<section class="hero" data-hero>
+  <div class="frame" data-haze>
+    <canvas class="haze" aria-hidden="true"></canvas>
+    <canvas class="traces" aria-hidden="true"></canvas>
+    {% include icons.html %}
+    <div class="title">
+      <h1>Po<span>rt</span>folio</h1>
+      <p>things i've built and loved</p>
+      <div class="links">
+        <a class="button" href="{{ '/engineering/' | relative_url }}">See projects {% include arrow.html %}</a>
+        <a class="button clear" href="#connect">Connect {% include arrow.html %}</a>
       </div>
-    </li>
-    {% endfor %}
-  </ol>
-</section>
-
-<section class="summary" aria-labelledby="summary-title">
-  <h2 class="wrap" id="summary-title">Projects</h2>
-  <div class="bento">
-    <a class="tile volts" href="{{ hv }}"><b>302 V</b><span>Race car battery pack</span></a>
-
-    <a class="tile rack" href="{{ lab }}">
-      <i aria-hidden="true">{% for n in (1..22) %}<u style="--n:{{ n | times: 7 | modulo: 11 }}"></u>{% endfor %}</i>
-      <span>22 containers on my own home server</span>
-    </a>
-
-    <a class="tile smaller" href="{{ hv }}"><b>25%</b><span>Smaller, with four boards merged into one</span></a>
-
-    <a class="tile cars" href="{{ rc }}">
-      <img src="{{ '/assets/images/projects/scouts-rc-cars-grid.webp' | relative_url }}" alt="Four 3D-printed RC race cars and their controllers on a start grid" loading="lazy">
-      <span>RC race cars, built and raced by 100+ Scouts</span>
-    </a>
-
-    <a class="tile pack" href="{{ bms }}">
-      <i aria-hidden="true">{% for n in (1..16) %}<u style="--n:{{ 16 | minus: n }}"></u>{% endfor %}</i>
-      <span>7,104-cell Tesla pack, simulated</span>
-    </a>
-
-    <a class="tile board" href="{{ lv }}">
-      <img src="{{ '/assets/images/projects/cut-shutdown.webp' | relative_url }}" alt="The BRe-7 shutdown circuit board, populated with relays and connectors" loading="lazy">
-      <span>Formula Student shutdown circuit</span>
-    </a>
-
-    <a class="tile radio" href="{{ rc }}">
-      <i aria-hidden="true"><u></u><u></u><u></u><b>ESP-NOW</b><u></u><u></u><u></u></i>
-      <span class="sr">Cars and controllers linked directly over ESP-NOW</span>
-    </a>
-
-    <a class="tile row" href="{{ lv }}">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#fdf1d6"/><path d="M0 32h22M42 32h22" stroke="#c98a06" stroke-width="7"/><path d="M27 23l-4-6M37 41l4 6M32 21v-7M32 43v7" stroke="#c98a06" stroke-width="3.5" stroke-linecap="round"/></svg>
-      <span>Cut-wire detection</span>
-    </a>
-
-    <a class="tile logic" href="{{ lv }}">
-      <img src="{{ '/assets/images/projects/cut-tsal.webp' | relative_url }}" alt="The TSAL main board, built from logic chips" loading="lazy">
-      <span>Pure logic, zero microcontrollers</span>
-    </a>
-
-    <a class="tile row" href="{{ lab }}">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#0b8f4d"/><path d="M23 30v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#fff" stroke-width="4.5"/><rect x="18" y="29" width="28" height="20" rx="5" fill="#fff"/></svg>
-      <span>Remote access, no open ports</span>
-    </a>
-
-    <a class="tile light" href="{{ lv }}">
-      <img src="{{ '/assets/images/projects/cut-led-array.webp' | relative_url }}" alt="Render of the LED array with red, white and green LEDs on its faces and edges" loading="lazy">
-      <b>Safety light seen from every angle</b>
-    </a>
-
-    <a class="tile cheaper" href="{{ hv }}"><b>60%</b><span>Cheaper high voltage indicator</span></a>
-
-    <a class="tile balance" href="{{ bms }}">
-      <i aria-hidden="true"><u style="--h:62%"></u><u style="--h:96%"></u><u style="--h:74%"></u><u style="--h:88%"></u><u style="--h:55%"></u><u style="--h:81%"></u></i>
-      <span>Cell balancing, 3% apart down to 0.19%</span>
-    </a>
-
-    <a class="tile drive" href="{{ lab }}">
-      <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="16" y="6" width="64" height="84" rx="12" fill="#d9dcdf"/><circle cx="48" cy="40" r="25" fill="#f6f7f8"/><circle cx="48" cy="40" r="7" fill="#aeb4b9"/><path d="M66 70L52 46" stroke="#7d848a" stroke-width="6" stroke-linecap="round"/><circle cx="74" cy="76" r="17" fill="#0b8f4d" stroke="#fff" stroke-width="4"/><path d="M66 76l6 6 10-11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Dying drive replaced, no data lost</span>
-    </a>
+    </div>
   </div>
-  <p class="wrap"><a class="button" href="{{ '/engineering/' | relative_url }}">See all projects</a></p>
 </section>
-
-<script>
-  // the timeline wire fills as you scroll past each job
-  (function () {
-    var line = document.querySelector(".experience ol"), jobs = line.children;
-    function fill() {
-      var mark = innerHeight * .62, r = line.getBoundingClientRect();
-      line.style.setProperty("--fill", Math.min(Math.max((mark - r.top) / r.height, 0), 1));
-      for (var i = 0; i < jobs.length; i++) jobs[i].classList.toggle("on", jobs[i].getBoundingClientRect().top + 24 < mark);
-    }
-    addEventListener("scroll", fill, { passive: true });
-    addEventListener("resize", fill);
-    fill();
-  })();
-</script>

@@ -6,12 +6,11 @@ title: Projects
 {% assign rest = projects | where_exp: "p", "p.highlight != true" %}
 {% assign projects = first | concat: rest %}
 
-<section class="hero short" data-wires>
-  <div class="stage">
-    <canvas aria-hidden="true"></canvas>
-    <div class="chip"><div class="lid"><h1>Projects</h1><p>circuits, simulations and servers</p></div></div>
-  </div>
-</section>
+<div class="frame short" data-haze>
+  <canvas class="haze" aria-hidden="true"></canvas>
+  <canvas class="traces" aria-hidden="true"></canvas>
+  <div class="title"><h1>Projects</h1><p>circuits, simulations and servers</p></div>
+</div>
 
 <div class="wrap projects">
   {% for p in projects %}{% include project.html project=p %}{% endfor %}
