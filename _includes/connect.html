@@ -1,21 +1,14 @@
 <footer class="connect" id="connect">
-  {% comment %} Circuit board traces: gold tracks ending in pads {% endcomment %}
-  <svg class="traces" viewBox="0 0 1440 640" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-    <g fill="none" stroke-width="5">
-      <path d="M700 0v90l130 130h180l70 70v96"/><path d="M724 0v80l126 116h170l84 84v210"/><path d="M748 0v70l122 102h160l98 98v116"/>
-      <path d="M1440 120h-130l-60 60v110l-60 60v36"/><path d="M1440 144h-120l-46 46v110l-46 46v144"/>
-      <path d="M1440 560h-190l-60-60"/><path d="M1440 590h-330l-60-60v-40"/><path d="M640 640v-80l60-60h210l40-40"/><path d="M664 640v-70l46-46h230l36 36h60"/>
-      <path d="M1440 330h-90l-40 40v120"/><path d="M1040 0v110l60 60h150"/>
-    </g>
-    <g stroke-width="7"><circle cx="1080" cy="396" r="11"/><circle cx="1104" cy="500" r="11"/><circle cx="1128" cy="396" r="11"/><circle cx="1190" cy="396" r="11"/><circle cx="1228" cy="500" r="11"/><circle cx="1183" cy="493" r="11"/><circle cx="1050" cy="480" r="11"/><circle cx="957" cy="453" r="11"/><circle cx="1046" cy="560" r="11"/><circle cx="1310" cy="500" r="11"/><circle cx="1260" cy="170" r="11"/></g>
-  </svg>
-  <div class="wrap">
-    <h2>Connect</h2>
-    <p>Got a project, a role or a question? I'd like to hear about it.</p>
-    <p class="links">
-      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      <a href="{{ site.linkedin }}" target="_blank" rel="me noopener">LinkedIn</a>
-    </p>
-    <p class="small">© {{ site.time | date: "%Y" }} {{ site.title }}</p>
+  <div class="frame" data-haze>
+    <canvas class="haze" aria-hidden="true"></canvas>
+    <div class="in">
+      <h2>Connect</h2>
+      <p>Got a project, a role or a question? I'd like to hear about it.</p>
+      <div class="links">
+        <a class="button" href="mailto:{{ site.email }}">{{ site.email }} {% include arrow.html %}</a>
+        <a class="button clear" href="{{ site.linkedin }}" target="_blank" rel="me noopener">LinkedIn {% include arrow.html %}</a>
+      </div>
+    </div>
   </div>
+  <small class="small">© {{ site.time | date: "%Y" }} {{ site.title }}</small>
 </footer>
