@@ -1,11 +1,11 @@
 ---
-title: "BRe-7 Low Voltage Safety Systems - Formula Students"
+title: "Formula Students Low Voltage Safety Systems"
 summary: Fault-detecting safety electronics for a Formula Student EV, including a logic-only Tractive System Active Light and a rebuilt shutdown circuit, designed to an automotive standard.
 date: May 2026   
 role: Sole Electrical Engineer · MEng thesis
 tags: [PCB Design, KiCAD, LTSpice, Digital Logic]
 cover: /assets/images/projects/LV_cover.webp
-color: "#8fe3b4"   # card colour: keep it light, the text on it is dark
+color: "#0d5f46"   # card colour: keep it deep, the text on it is white
 featured: true
 highlight: true
 stats:
