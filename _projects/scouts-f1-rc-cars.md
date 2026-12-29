@@ -5,6 +5,7 @@ date: July 2026   # placeholder month: set the real one
 role: Design, electronics & firmware
 tags: [Fusion 360, ESP32, 3D Printing]
 cover: /assets/images/projects/scouts-rc-cars-grid.webp
+color: "#b9b4ff"   # card colour: keep it light, the text on it is dark
 featured: true
 stats:
   - { value: "100+", label: "Scouts built and raced them" }

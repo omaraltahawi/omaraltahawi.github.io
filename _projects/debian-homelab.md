@@ -5,6 +5,7 @@ date: April 2026   # placeholder month: set the real one
 role: Personal project
 tags: [Linux, Docker, Self-Hosting]
 cover: /assets/images/projects/homelab.svg
+color: "#ffa27a"   # card colour: keep it light, the text on it is dark
 featured: true
 stats:
   - { value: "22", label: "Docker containers" }
